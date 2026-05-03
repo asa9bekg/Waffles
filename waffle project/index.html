@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fresh, crispy waffles with rich caramel inside - Premium Desserts">
+    <title>[CrunchyWaffle] - Premium Desserts & Caramel Waffles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           GLOBAL STYLES & CSS VARIABLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #D4A574;
+            --secondary-color: #8B6F47;
+            --accent-color: #E8C4A0;
+            --dark-accent: #C9944D;
+            --text-dark: #2C2C2C;
+            --text-light: #666;
+            --text-lighter: #999;
+            --bg-light: #FFF9F3;
+            --bg-white: #FFFFFF;
+            --border-color: #E8C4A0;
+            --success-color: #4CAF50;
+            --warning-color: #FFA500;
+            --error-color: #E74C3C;
+            --shadow-sm: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fafafa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-dark);
+            margin-bottom: 0.8rem;
+        }
+
+        h1 { font-size: 3.5rem; letter-spacing: -1px; }
+        h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.5rem; }
+
+        p { color: var(--text-light); margin-bottom: 1rem; }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* ============================================
+           TOAST NOTIFICATIONS
+           ============================================ */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background-color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            min-width: 300px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideInRight 0.3s ease;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error-color);
+        }
+
+        .toast-message {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(300px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ============================================
+           NAVBAR STYLES
+           ============================================ */
+        .navbar {
+            background-color: var(--bg-white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .navbar-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .navbar-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .navbar-search {
+            position: relative;
+            width: 250px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .navbar-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--error-color);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-dark);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* ============================================
+           FOOTER STYLES
+           ============================================ */
+        .footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            font-size: 1.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-light) 0%, var(--accent-color) 100%);
+            padding: 6rem 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons .btn {
+            font-size: 1.05rem;
+            padding: 14px 32px;
+        }
+
+        .hero-image {
+            animation: slideInRight 0.8s ease;
+            position: relative;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-img:hover {
+            transform: translateY(-10px);
+        }
+
+        .hero-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--error-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ============================================
+           PRODUCTS SECTION
+           ============================================ */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background-color: var(--bg-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            animation: fadeInUp 0.6s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(212, 165, 116, 0.2);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: var(--warning-color);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 10;
+        }
+
+        .product-image-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background-color: var(--bg-light);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .product-category {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--secondary-color);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            width: fit-content;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .reviews {
+            color: var(--text-light);
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .btn-add-cart {
+            flex: 1;
+            padding: 10px 15px;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .wishlist-btn {
+            background: none;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-btn:hover,
+        .wishlist-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* ============================================
+           FILTER SECTION
+           ============================================ */
+        .filter-section {
+            background-color: var(--bg-light);
+            padding: 2rem 20px;
+            margin-bottom: 3rem;
+        }
+
+        .filter-controls {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            align-items: end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--primary-color);
+            background-color: transparent;
+            color: var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .sort-select,
+        .price-range-input {
+            padding: 10px 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            background-color: white;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .sort-select:focus,
+        .price-range-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* ============================================
+           PAGE STYLES
+           ============================================ */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            padding: 3rem 20px;
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            color: white;
+            margin-bottom: 0.5rem;
+            font-size: 2.8rem;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+        }
+
+        /* Featured Section */
+        .featured-section {
+            padding: 4rem 20px;
+            background-color: var(--bg-white);
+        }
+
+        .view-all-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 4rem 20px;
+            background-color: var(--bg-light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 165, 116, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 4rem 20px;
+            background-color: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .about-image {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .values-section {
+            padding: 4rem 20px;
+            background-color: var(--bg-light);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 165, 116, 0.15);
+        }
+
+        .value-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .value-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Contact Form */
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form-section h2 {
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .contact-form {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: white;
+        }
+
+        .contact-form .btn {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .contact-info-section h2 {
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .contact-info-card {
+            background-color: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .contact-info-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-info-card p {
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .contact-info-card a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-info-card a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* ============================================
+           CART PAGE
+           ============================================ */
+        .cart-page {
+            min-height: calc(100vh - 300px);
+        }
+
+        .cart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+        }
+
+        .cart-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        .cart-items-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .cart-items-section h2 {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .cart-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr 100px 120px 40px;
+            gap: 1.5rem;
+            align-items: center;
+            padding: 1.5rem;
+            background-color: var(--bg-light);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-item-details h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .item-description {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .item-price {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: white;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            padding: 0.5rem;
+        }
+
+        .cart-item-quantity button {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-color);
+            transition: all 0.2s ease;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        .cart-item-quantity button:hover {
+            background-color: var(--accent-color);
+            border-radius: 4px;
+        }
+
+        .cart-item-quantity input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            background-color: transparent;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .cart-item-total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .remove-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background-color: #FFE8E8;
+            color: var(--error-color);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.2s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .remove-btn:hover {
+            background-color: var(--error-color);
+            color: white;
+        }
+
+        .clear-cart-btn {
+            margin-top: 2rem;
+            padding: 10px 20px;
+            background-color: transparent;
+            color: var(--error-color);
+            border: 2px solid var(--error-color);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .clear-cart-btn:hover {
+            background-color: var(--error-color);
+            color: white;
+        }
+
+        .order-summary {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .summary-row span:last-child {
+            font-weight: 600;
+        }
+
+        .summary-row.total {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            border-top: 2px solid var(--border-color);
+            padding-top: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .free-shipping {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+
+        .shipping-note {
+            background-color: #E8F5E9;
+            color: var(--success-color);
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .continue-shopping:hover {
+            color: var(--secondary-color);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-cart h2 {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .empty-cart p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            grid-column: 1 / -1;
+        }
+
+        .no-results p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .hero-content {
+                gap: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .about-content {
+                gap: 2rem;
+            }
+
+            .contact-container {
+                gap: 2rem;
+            }
+
+            .cart-content {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .navbar-left {
+                gap: 1rem;
+            }
+
+            .navbar-search {
+                display: none;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background-color: var(--bg-white);
+                gap: 1rem;
+                padding: 2rem;
+                box-shadow: var(--shadow-md);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            .nav-menu.active {
+                max-height: 400px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero {
+                padding: 4rem 20px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                grid-template-columns: 80px 1fr 30px;
+                gap: 1rem;
+            }
+
+            .cart-item-image {
+                width: 80px;
+                height: 80px;
+            }
+
+            .item-description {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .navbar-logo {
+                font-size: 1.3rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-add-cart {
+                width: 100%;
+            }
+
+            .cart-item {
+                grid-template-columns: 70px 1fr;
+                gap: 1rem;
+            }
+
+            .cart-item-image {
+                width: 70px;
+                height: 70px;
+                grid-row: span 2;
+            }
+
+            .cart-item-quantity,
+            .cart-item-total,
+            .remove-btn {
+                width: 100%;
+                grid-column: 2;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="container">
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <div class="navbar-container">
+                <div class="navbar-left">
+                    <a class="navbar-logo" onclick="showPage('home')">
+                        <span class="logo-icon">🍯</span>
+                        <span>[BRAND_NAME]</span>
+                    </a>
+                    <div class="navbar-search">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search products...">
+                        <span class="search-icon" onclick="searchProducts()">🔍</span>
+                    </div>
+                </div>
+
+                <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="showPage('home'); toggleMenu()">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="showPage('menu'); toggleMenu()">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="showPage('about'); toggleMenu()">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="showPage('contact'); toggleMenu()">Contact</a>
+                    </li>
+                </ul>
+
+                <div class="navbar-icons">
+                    <button class="icon-btn" onclick="toggleWishlist()">❤️</button>
+                    <button class="icon-btn" onclick="showPage('cart'); toggleMenu()">
+                        🛒
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main>
+            <!-- HOME PAGE -->
+            <div id="home" class="page active">
+                <!-- Hero Section -->
+                <section class="hero">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h1 class="hero-title">Indulge in Pure Sweetness</h1>
+                            <p class="hero-subtitle">Fresh, crispy waffles with rich caramel inside</p>
+                            <p class="hero-description">
+                                Handcrafted desserts made with premium ingredients. Every bite is a moment of bliss. Order now and experience the perfect combination of crispness and creamy caramel.
+                            </p>
+                            <div class="hero-buttons">
+                                <button class="btn btn-primary" onclick="showPage('menu')">Order Now 🛒</button>
+                                <button class="btn btn-secondary" onclick="showPage('about')">Learn More</button>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <div class="hero-badge">🔥 Limited Time</div>
+                            <img src="https://via.placeholder.com/400x400?text=Caramel+Waffles" alt="Delicious caramel waffles" class="hero-img">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Featured Products Section -->
+                <section class="featured-section">
+                    <div class="section-container">
+                        <h2 class="section-title">⭐ Featured Favorites</h2>
+                        <p class="section-subtitle">Our most loved waffles and sweets</p>
+                        <div class="products-grid" id="featuredGrid"></div>
+                        <div class="view-all-container">
+                            <button class="btn btn-primary" onclick="showPage('menu')">View Full Menu →</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Features Section -->
+                <section class="features-section">
+                    <div class="section-container">
+                        <h2 class="section-title">Why Choose Us?</h2>
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <span class="feature-icon">🌟</span>
+                                <h3>Premium Ingredients</h3>
+                                <p>We use only the finest, highest quality ingredients sourced from trusted suppliers worldwide</p>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon">⚡</span>
+                                <h3>Fresh & Fast</h3>
+                                <p>Made fresh daily in our kitchen and delivered to your door within 24 hours</p>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon">❤️</span>
+                                <h3>Made with Love</h3>
+                                <p>Every waffle is crafted with passion by our expert pastry chefs with decades of experience</p>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon">🚚</span>
+                                <h3>Free Shipping</h3>
+                                <p>Enjoy free shipping on all orders over $50. Discreet packaging included</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- MENU PAGE -->
+            <div id="menu" class="page">
+                <section class="page-header">
+                    <h1>🧇 Our Delicious Menu</h1>
+                    <p>Choose from our handcrafted selection of premium waffles and sweets</p>
+                </section>
+
+                <section class="filter-section">
+                    <div class="filter-controls">
+                        <div class="filter-group">
+                            <label class="filter-label">Category</label>
+                            <div class="filter-buttons">
+                                <button class="filter-btn active" onclick="filterProducts('all', event)">All</button>
+                                <button class="filter-btn" onclick="filterProducts('waffles', event)">Waffles</button>
+                                <button class="filter-btn" onclick="filterProducts('sweets', event)">Sweets</button>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Sort By</label>
+                            <select class="sort-select" id="sortSelect" onchange="sortProducts()">
+                                <option value="popularity">Most Popular</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Top Rated</option>
+                                <option value="newest">Newest</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Max Price: $<span id="priceDisplay">20</span></label>
+                            <input type="range" class="price-range-input" min="0" max="50" value="20" id="priceRange" onchange="filterByPrice()">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="products-section">
+                    <div class="section-container">
+                        <div id="noResults" style="display: none;">
+                            <div class="no-results">
+                                <p>No products found matching your criteria</p>
+                            </div>
+                        </div>
+                        <div class="products-grid" id="menuGrid"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ABOUT PAGE -->
+            <div id="about" class="page">
+                <section class="page-header">
+                    <h1>About Us</h1>
+                    <p>Discover the story behind our passion for exceptional desserts</p>
+                </section>
+
+                <section class="about-section">
+                    <div class="section-container">
+                        <div class="about-content">
+                            <div class="about-text">
+                                <h2>Our Story</h2>
+                                <p>
+                                    Founded in 2020, [BRAND_NAME] started with a simple dream: to create the most delicious, fresh waffles with caramel filling that would bring joy to every customer. What began as a small home kitchen has grown into a beloved dessert destination.
+                                </p>
+                                <p>
+                                    Our founder, Sarah, spent years perfecting the recipe for the ultimate caramel waffle. Each ingredient was carefully selected, each technique refined to achieve the perfect crispy exterior and creamy caramel center. Today, we remain committed to that original vision of quality and excellence.
+                                </p>
+                                <p>
+                                    Every waffle is handcrafted using premium ingredients sourced from trusted suppliers. We believe that shortcuts compromise quality, which is why we never rush the process. Your satisfaction is our success.
+                                </p>
+                            </div>
+                            <img src="https://via.placeholder.com/400x300?text=Our+Kitchen" alt="Our bakery kitchen" class="about-image">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="values-section">
+                    <div class="section-container">
+                        <h2 class="section-title">Our Mission & Values</h2>
+                        <div class="values-grid">
+                            <div class="value-card">
+                                <h3>🎯 Our Mission</h3>
+                                <p>
+                                    To deliver exceptional desserts that brighten people's days, create memorable moments of indulgence, and spread joy through every bite.
+                                </p>
+                            </div>
+                            <div class="value-card">
+                                <h3>💎 Quality First</h3>
+                                <p>
+                                    We never compromise on quality. Every ingredient is carefully selected, every waffle perfectly crafted, and every order packed with care.
+                                </p>
+                            </div>
+                            <div class="value-card">
+                                <h3>🌱 Sustainability</h3>
+                                <p>
+                                    We're committed to sustainable practices, using eco-friendly packaging, supporting local farmers, and reducing our environmental footprint.
+                                </p>
+                            </div>
+                            <div class="value-card">
+                                <h3>💝 Customer First</h3>
+                                <p>
+                                    Your satisfaction is our priority. We listen to feedback, respond quickly to concerns, and continuously improve our products and services.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- CONTACT PAGE -->
+            <div id="contact" class="page">
+                <section class="page-header">
+                    <h1>Get In Touch</h1>
+                    <p>We'd love to hear from you! Send us a message anytime</p>
+                </section>
+
+                <div class="contact-container">
+                    <section class="contact-form-section">
+                        <h2>Send us a Message</h2>
+                        <form class="contact-form" onsubmit="submitForm(event)">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject *</label>
+                                <input type="text" id="subject" name="subject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message *</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <select id="category" name="category">
+                                    <option value="general">General Inquiry</option>
+                                    <option value="order">Order Issue</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="partnership">Partnership</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </section>
+
+                    <section class="contact-info-section">
+                        <h2>Get in Touch</h2>
+                        <div class="contact-info-card">
+                            <h3>📍 Address</h3>
+                            <p>123 Dessert Lane<br>Sweet City, SC 12345<br>United States</p>
+                        </div>
+                        <div class="contact-info-card">
+                            <h3>📞 Phone</h3>
+                            <p>(555) 123-4567</p>
+                            <p>Monday - Friday: 9AM - 6PM</p>
+                            <p>Saturday - Sunday: 10AM - 5PM</p>
+                        </div>
+                        <div class="contact-info-card">
+                            <h3>✉️ Email</h3>
+                            <p><a href="mailto:info@brandname.com">info@[brandname].com</a></p>
+                            <p><a href="mailto:support@brandname.com">support@[brandname].com</a></p>
+                        </div>
+                        <div class="contact-info-card">
+                            <h3>🔗 Follow Us</h3>
+                            <p>
+                                <a href="#facebook" style="margin-right: 1rem;">Facebook</a>
+                                <a href="#instagram" style="margin-right: 1rem;">Instagram</a>
+                                <a href="#twitter">Twitter</a>
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- CART PAGE -->
+            <div id="cart" class="page cart-page">
+                <section class="page-header">
+                    <h1>🛒 Your Shopping Cart</h1>
+                    <p id="cartItemCount">Your cart is empty</p>
+                </section>
+
+                <div class="cart-container">
+                    <div id="cartEmptyMessage" class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h2>Your Cart is Empty</h2>
+                        <p>Looks like you haven't added any delicious waffles yet! Start exploring our menu.</p>
+                        <button class="btn btn-primary" onclick="showPage('menu')">Start Shopping</button>
+                    </div>
+
+                    <div id="cartContentMessage" class="cart-content" style="display: none;">
+                        <section class="cart-items-section">
+                            <h2>Your Items</h2>
+                            <div class="cart-items-list" id="cartItemsList"></div>
+                            <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+                        </section>
+
+                        <section class="order-summary">
+                            <h2>Order Summary</h2>
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax (8%):</span>
+                                <span id="tax">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping:</span>
+                                <span id="shipping">$5.99</span>
+                            </div>
+                            <div id="freeShippingNote" class="shipping-note" style="display: none;">
+                                🎉 Free shipping on orders over $50!
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total:</span>
+                                <span id="total">$0.00</span>
+                            </div>
+                            <button class="btn btn-primary checkout-btn" onclick="showCheckout()">Proceed to Checkout</button>
+                            <a class="continue-shopping" onclick="showPage('menu')">Continue Shopping →</a>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>[BRAND_NAME]</h3>
+                    <p>Fresh, crispy waffles with rich caramel inside. Premium desserts made with love.</p>
+                    <div class="social-links">
+                        <a href="#facebook">📘</a>
+                        <a href="#instagram">📷</a>
+                        <a href="#twitter">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a onclick="showPage('home')">Home</a></li>
+                        <li><a onclick="showPage('menu')">Menu</a></li>
+                        <li><a onclick="showPage('about')">About Us</a></li>
+                        <li><a onclick="showPage('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#shipping">Shipping Info</a></li>
+                        <li><a href="#returns">Returns</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@[brandname].com</p>
+                    <p>Phone: (555) 123-4567</p>
+                    <p>Address: 123 Dessert Lane, Sweet City, SC 12345</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 [BRAND_NAME]. All rights reserved. Made with ❤️ for dessert lovers.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ============================================
+        // PRODUCT DATA
+        // ============================================
+        const products = [
+            {
+                id: 1,
+                name: "Caramel Waffle",
+                price: 12.99,
+                category: "waffles",
+                image: "https://via.placeholder.com/300x300?text=Caramel+Waffle",
+                description: "Crispy golden waffle with rich, creamy caramel filling",
+                ingredients: "Flour, eggs, butter, caramel, vanilla",
+                rating: 4.8,
+                reviews: 124,
+                isNew: false
+            },
+            {
+                id: 2,
+                name: "Double Caramel Delight",
+                price: 14.99,
+                category: "waffles",
+                image: "https://via.placeholder.com/300x300?text=Double+Caramel",
+                description: "Premium waffle with double caramel layers and crispy edges",
+                ingredients: "Premium flour, free-range eggs, salted caramel, sea salt",
+                rating: 4.9,
+                reviews: 156,
+                isNew: true
+            },
+            {
+                id: 3,
+                name: "Chocolate Caramel Fusion",
+                price: 13.99,
+                category: "waffles",
+                image: "https://via.placeholder.com/300x300?text=Chocolate+Caramel",
+                description: "Chocolate-infused waffle with gooey caramel center",
+                ingredients: "Cocoa flour, dark chocolate, caramel, eggs, butter",
+                rating: 4.7,
+                reviews: 98,
+                isNew: false
+            },
+            {
+                id: 4,
+                name: "Salted Caramel Dream",
+                price: 13.49,
+                category: "waffles",
+                image: "https://via.placeholder.com/300x300?text=Salted+Caramel",
+                description: "Sweet and salty perfection with premium sea salt caramel",
+                ingredients: "Belgian waffle mix, sea salt caramel, vanilla extract",
+                rating: 4.6,
+                                reviews: 87,
+                isNew: false
+            },
+            {
+                id: 5,
+                name: "Strawberry Caramel Bliss",
+                price: 12.49,
+                category: "sweets",
+                image: "https://via.placeholder.com/300x300?text=Strawberry+Caramel",
+                description: "Fresh strawberries paired with caramel on a light waffle",
+                ingredients: "Fresh strawberries, waffle, caramel, whipped cream",
+                rating: 4.5,
+                reviews: 76,
+                isNew: false
+            },
+            {
+                id: 6,
+                name: "Maple Walnut Waffle",
+                price: 13.99,
+                category: "sweets",
+                image: "https://via.placeholder.com/300x300?text=Maple+Walnut",
+                description: "Crispy waffle with maple caramel and roasted walnuts",
+                ingredients: "Waffle dough, maple caramel, walnuts, butter",
+                rating: 4.7,
+                reviews: 105,
+                isNew: false
+            },
+            {
+                id: 7,
+                name: "Vanilla Toffee Crunch",
+                price: 12.99,
+                category: "sweets",
+                image: "https://via.placeholder.com/300x300?text=Vanilla+Toffee",
+                description: "Vanilla waffle with crunchy toffee bits and caramel drizzle",
+                ingredients: "Vanilla waffle, toffee bits, caramel, sugar",
+                rating: 4.8,
+                reviews: 112,
+                isNew: true
+            },
+            {
+                id: 8,
+                name: "Caramel Cheesecake Waffle",
+                price: 14.99,
+                category: "sweets",
+                image: "https://via.placeholder.com/300x300?text=Cheesecake+Caramel",
+                description: "Decadent cheesecake-inspired waffle with caramel swirl",
+                ingredients: "Cheesecake mix, waffle dough, caramel, cream cheese",
+                rating: 4.9,
+                reviews: 134,
+                isNew: false
+            }
+        ];
+
+        // ============================================
+        // GLOBAL STATE
+        // ============================================
+        let cart = [];
+        let wishlist = [];
+        let currentFilter = 'all';
+        let currentSort = 'popularity';
+        let currentPrice = 20;
+        let displayedProducts = [...products];
+
+        // ============================================
+        // INIT
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCartFromStorage();
+            loadWishlistFromStorage();
+            renderFeaturedProducts();
+            renderMenuProducts();
+            updateCartBadge();
+            setupSearchListener();
+        });
+
+        // ============================================
+        // PAGE NAVIGATION
+        // ============================================
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            const page = document.getElementById(pageId);
+            if (page) {
+                page.classList.add('active');
+            }
+
+            // Close mobile menu
+            document.getElementById('navMenu').classList.remove('active');
+            document.getElementById('hamburger').classList.remove('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Re-render if needed
+            if (pageId === 'menu') {
+                renderMenuProducts();
+            } else if (pageId === 'cart') {
+                renderCartPage();
+            }
+        }
+
+        // ============================================
+        // MOBILE MENU
+        // ============================================
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const hamburger = document.getElementById('hamburger');
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        // ============================================
+        // SEARCH FUNCTIONALITY
+        // ============================================
+        function setupSearchListener() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchProducts();
+                }
+            });
+        }
+
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                showToast('Please enter a search term', 'error');
+                return;
+            }
+
+            displayedProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.description.toLowerCase().includes(searchTerm) ||
+                product.ingredients.toLowerCase().includes(searchTerm)
+            );
+
+            showPage('menu');
+            renderMenuProducts();
+            
+            if (displayedProducts.length > 0) {
+                showToast(`Found ${displayedProducts.length} product(s)`, 'success');
+            } else {
+                showToast('No products found', 'error');
+            }
+        }
+
+        // ============================================
+        // PRODUCT RENDERING
+        // ============================================
+        function renderFeaturedProducts() {
+            const featured = products.slice(0, 4);
+            const grid = document.getElementById('featuredGrid');
+            grid.innerHTML = featured.map(product => createProductCard(product)).join('');
+        }
+
+        function renderMenuProducts() {
+            let filtered = displayedProducts.length > 0 ? displayedProducts : products;
+
+            // Apply category filter
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(p => p.category === currentFilter);
+            }
+
+            // Apply price filter
+            filtered = filtered.filter(p => p.price <= currentPrice);
+
+            // Apply sorting
+            filtered = sortProductsArray(filtered);
+
+            displayedProducts = filtered;
+
+            const grid = document.getElementById('menuGrid');
+            const noResults = document.getElementById('noResults');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noResults.style.display = 'block';
+            } else {
+                grid.innerHTML = filtered.map(product => createProductCard(product)).join('');
+                noResults.style.display = 'none';
+            }
+        }
+
+        function createProductCard(product) {
+            const isWishlisted = wishlist.some(item => item.id === product.id);
+            return `
+                <div class="product-card">
+                    ${product.isNew ? '<div class="product-badge">🆕 New</div>' : ''}
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category === 'waffles' ? '🧇 Waffle' : '🍬 Sweet'}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-rating">
+                            <span class="stars">⭐ ${product.rating}</span>
+                            <span class="reviews">(${product.reviews})</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$${product.price.toFixed(2)}</span>
+                            <button class="btn btn-primary btn-add-cart" onclick="addToCart(${product.id})">Add</button>
+                            <button class="wishlist-btn ${isWishlisted ? 'active' : ''}" onclick="toggleWishlistItem(${product.id})" title="Add to wishlist">♥</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================
+        // FILTER & SORT FUNCTIONS
+        // ============================================
+        function filterProducts(category, event) {
+            currentFilter = category;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Reset search
+            document.getElementById('searchInput').value = '';
+            displayedProducts = [...products];
+
+            renderMenuProducts();
+        }
+
+        function filterByPrice() {
+            currentPrice = parseInt(document.getElementById('priceRange').value);
+            document.getElementById('priceDisplay').textContent = currentPrice;
+            renderMenuProducts();
+        }
+
+        function sortProducts() {
+            currentSort = document.getElementById('sortSelect').value;
+            renderMenuProducts();
+        }
+
+        function sortProductsArray(productsToSort) {
+            let sorted = [...productsToSort];
+
+            switch(currentSort) {
+                case 'price-low':
+                    sorted.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sorted.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    sorted.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'newest':
+                    sorted.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+                    break;
+                case 'popularity':
+                default:
+                    sorted.sort((a, b) => b.reviews - a.reviews);
+                    break;
+            }
+
+            return sorted;
+        }
+
+        // ============================================
+        // WISHLIST FUNCTIONS
+        // ============================================
+        function toggleWishlistItem(productId) {
+            const product = products.find(p => p.id === productId);
+            const exists = wishlist.some(item => item.id === productId);
+
+            if (exists) {
+                wishlist = wishlist.filter(item => item.id !== productId);
+                showToast(`Removed from wishlist`, 'success');
+            } else {
+                wishlist.push(product);
+                showToast(`Added to wishlist! ❤️`, 'success');
+            }
+
+            saveWishlistToStorage();
+            renderMenuProducts();
+        }
+
+        function toggleWishlist() {
+            if (wishlist.length === 0) {
+                showToast('Your wishlist is empty', 'warning');
+                return;
+            }
+            showToast(`Wishlist has ${wishlist.length} item(s)`, 'success');
+        }
+
+        // ============================================
+        // CART FUNCTIONS
+        // ============================================
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCart();
+            showToast(`${product.name} added to cart! 🛒`, 'success');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+            showToast('Item removed from cart', 'success');
+        }
+
+        function updateQuantity(productId, quantity) {
+            const item = cart.find(p => p.id === productId);
+            if (item) {
+                quantity = parseInt(quantity);
+                if (quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    item.quantity = quantity;
+                    updateCart();
+                }
+            }
+        }
+
+        function clearCart() {
+            if (confirm('Are you sure you want to clear your cart?')) {
+                cart = [];
+                updateCart();
+                showToast('Cart cleared', 'success');
+            }
+        }
+
+        function updateCart() {
+            saveCartToStorage();
+            updateCartBadge();
+            renderCartPage();
+        }
+
+        function updateCartBadge() {
+            const badge = document.getElementById('cartBadge');
+            const cartItems = cart.length;
+            badge.textContent = cartItems;
+            badge.style.display = cartItems > 0 ? 'flex' : 'none';
+        }
+
+        function renderCartPage() {
+            const emptyMessage = document.getElementById('cartEmptyMessage');
+            const cartContent = document.getElementById('cartContentMessage');
+
+            if (cart.length === 0) {
+                emptyMessage.style.display = 'block';
+                cartContent.style.display = 'none';
+                document.getElementById('cartItemCount').textContent = 'Your cart is empty';
+            } else {
+                emptyMessage.style.display = 'none';
+                cartContent.style.display = 'grid';
+                document.getElementById('cartItemCount').textContent = `${cart.length} item(s) in your cart`;
+                renderCartItems();
+                calculateTotals();
+            }
+        }
+
+        function renderCartItems() {
+            const list = document.getElementById('cartItemsList');
+            list.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <h3>${item.name}</h3>
+                        <p class="item-description">${item.description}</p>
+                        <p class="item-price">$${item.price.toFixed(2)}</p>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})">−</button>
+                        <input type="number" value="${item.quantity}" onchange="updateQuantity(${item.id}, this.value)">
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                    </div>
+                    <div class="cart-item-total">$${(item.price * item.quantity).toFixed(2)}</div>
+                    <button class="remove-btn" onclick="removeFromCart(${item.id})" title="Remove from cart">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.08;
+            const shipping = subtotal > 50 ? 0 : 5.99;
+            const total = subtotal + tax + shipping;
+
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+            
+            const shippingElement = document.getElementById('shipping');
+            if (shipping === 0) {
+                shippingElement.innerHTML = '<span class="free-shipping">Free</span>';
+            } else {
+                shippingElement.textContent = `$${shipping.toFixed(2)}`;
+            }
+            
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+
+            // Show/hide free shipping note
+            const note = document.getElementById('freeShippingNote');
+            if (shipping > 0 && subtotal > 0 && subtotal < 50) {
+                note.style.display = 'block';
+            } else {
+                note.style.display = 'none';
+            }
+        }
+
+        // ============================================
+        // CHECKOUT
+        // ============================================
+        function showCheckout() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.08;
+            const shipping = subtotal > 50 ? 0 : 5.99;
+            const total = subtotal + tax + shipping;
+
+            alert(
+                `Order Summary:\n\n` +
+                `Items: ${cart.length}\n` +
+                `Subtotal: $${subtotal.toFixed(2)}\n` +
+                `Tax (8%): $${tax.toFixed(2)}\n` +
+                `Shipping: ${shipping === 0 ? 'Free' : '$' + shipping.toFixed(2)}\n` +
+                `\nTotal: $${total.toFixed(2)}\n\n` +
+                `Thank you for your order! Payment processing coming soon.`
+            );
+        }
+
+        // ============================================
+        // LOCAL STORAGE
+        // ============================================
+        function saveCartToStorage() {
+            localStorage.setItem('dessertCart', JSON.stringify(cart));
+        }
+
+        function loadCartFromStorage() {
+            const saved = localStorage.getItem('dessertCart');
+            if (saved) {
+                try {
+                    cart = JSON.parse(saved);
+                    updateCartBadge();
+                } catch (e) {
+                    console.error('Error loading cart:', e);
+                    cart = [];
+                }
+            }
+        }
+
+        function saveWishlistToStorage() {
+            localStorage.setItem('dessertWishlist', JSON.stringify(wishlist));
+        }
+
+        function loadWishlistFromStorage() {
+            const saved = localStorage.getItem('dessertWishlist');
+            if (saved) {
+                try {
+                    wishlist = JSON.parse(saved);
+                } catch (e) {
+                    console.error('Error loading wishlist:', e);
+                    wishlist = [];
+                }
+            }
+        }
+
+        // ============================================
+        // FORM SUBMISSION
+        // ============================================
+        function submitForm(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            const category = document.getElementById('category').value;
+
+            // Validate
+            if (!name || !email || !subject || !message) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+
+            // Log to console (in real app, send to backend)
+            console.log('Contact Form Submitted:', {
+                name,
+                email,
+                subject,
+                message,
+                category,
+                timestamp: new Date().toISOString()
+            });
+
+            showToast('Thank you! We received your message. We\'ll get back to you soon! 📧', 'success');
+            form.reset();
+
+            // Optionally redirect
+            setTimeout(() => {
+                showPage('home');
+            }, 2000);
+        }
+
+        // ============================================
+        // TOAST NOTIFICATIONS
+        // ============================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            
+            // Limit to 3 toasts
+            const toasts = container.querySelectorAll('.toast');
+            if (toasts.length >= 3) {
+                toasts[0].remove();
+            }
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            let icon = '✓';
+            if (type === 'error') icon = '✕';
+            if (type === 'warning') icon = '⚠';
+
+            toast.innerHTML = `
+                <span class="toast-icon">${icon}</span>
+                <span class="toast-message">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+        function formatPrice(price) {
+            return '$' + price.toFixed(2);
+        }
+
+        function getCurrentYear() {
+            return new Date().getFullYear();
+        }
+    </script>
+</body>
+</html>
